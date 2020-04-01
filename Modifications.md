@@ -11,7 +11,7 @@ The example of system with so defined block may be found in directory "test_ao".
 
 2019.09.20
 
-Added the attribute "force_vec" that allows to implement the particular instantiation of the 
+Added the attribute "force_vec" that allows implementing the particular instance of the 
 blocks or registers as a vector (even if it has the length of 1).
 That's useful for parametrized designs, where sometimes the parameter describing the number
 of implemented registers or blocks may be sometimes equal 1, and sometimes be above 1.
