@@ -9,6 +9,49 @@ Such a block must be defined with attribute aggr_outs set to 1, as below:
 
 The example of system with so defined block may be found in directory "test_ao".
 
+2019.12.05
+
+Added possibility to ignore generation of definitions for certain blocks for the particular backend.
+Now this functionality is used only for Forth. The reason is that J1B embedded CPU has limited memory, that 
+can be easily overflown with definitions of words needed to access all registers and fields in a complex system.
+Because usually the user needs to access only certain blocks, it is possible to specify the attribute ignore="forth" and skip that particular block. The atribute may be specified either in the definition of the block (igoring all its instances) or in the instantiation of the block, or in the definition of a register.
+
+It is possible to extend that functionality to other backends. However up to now there was no need to do it.
+
+Examples of use:
+
+    <block name="SYS1">
+      <creg name="CTRL" desc="Control register" stb="1" ignore="forth">
+        <field name="START" width="1" desc="Start the operation"/>
+        <field name="SPEED" width="4" default="-1" type="signed" desc="Transmission speed"/>
+        <field name="STOP" width="1" desc="Stop the operation" />
+      </creg>
+      <sreg name="STATUS" desc="Status register" ack="1" />
+      <creg name="ENABLEs" desc="Link enable registers" reps="10" default="0x0"/>
+    </block>
+
+The register CTRL (with all its bitfields) in all instances of SYS1 block will be ignored in generated Forth code.
+
+    <block name="SYS1" ignore="forth">
+      <creg name="CTRL" desc="Control register" stb="1">
+        <field name="START" width="1" desc="Start the operation"/>
+        <field name="SPEED" width="4" default="-1" type="signed" desc="Transmission speed"/>
+        <field name="STOP" width="1" desc="Stop the operation" />
+      </creg>
+      <sreg name="STATUS" desc="Status register" ack="1" />
+      <creg name="ENABLEs" desc="Link enable registers" reps="10" default="0x0"/>
+    </block>
+
+All instances of block "SYS1" will be skipped when generating the Forth code.
+
+
+    <block name="MAIN">
+      <subblock name="LINKS" type="SYS1" reps="NSEL_MAX" ignore="forth" force_vec="1" />
+      <subblock name="OLINKS" type="SYS1"/>
+    </block>
+
+The instance "LINKS" will be omitted, but the instance "OLINKS" will be included in the generated Forth code.
+
 2019.09.20
 
 Added the attribute "force_vec" that allows implementing the particular instance of the 
