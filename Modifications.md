@@ -62,7 +62,7 @@ of implemented registers or blocks may be sometimes equal 1, and sometimes be ab
 Without that parameter, the implementation of user's code wrapping the generated WB interface
 depends is different in both above cases.
 
-Example of usage:
+Example of usage (force_vec="0" is a default, you may skip it):
 
     <blackbox name="EXTHUGE" type="HTEST" addrbits="16" force_vec="0" />
 
