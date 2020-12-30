@@ -1,2 +1,38 @@
 # Implementation of multiple slightly different AGWB trees in a single design
 
+The problem described in that page occurs when we need to implement a few control buses with slightly different configuration in the same design. 
+
+We have faced that issue during development of the firmware for a huge Xilinx FPGA consisting of two SLRs (Super Logic Regions). The design had to be implemented in the common VHDL project, but used two separate Wishbone buses driven by two separate PCIe cores.
+Certain blocks had to be implemented only in one SLR. Also the amount of various resources should depend on the SLR.
+
+Similar situation may occur also in other scenarios where multiple interfaces may be used to control similar subsystems implemented in the same FPGA. Therefore it was necessary to develop a suitable version of AGWB.
+
+The proposed solution is based on the following assumptions:
+
+* Mutiple AGWB designs are similar in the sense, that the AGWB-related differences are only of the following kind:
+    * certain blocks are implemented only in one design,
+    * the length of certain vectors of blocks or registers may depend on the number of SLR,
+* The AGWB-generated VHDL code must be placed in the user-generated logic. 
+  We assume that the user should be able to reuse the same code for both SLRs.
+  Therefore, the possible customizations should be handled with generics and "if generate".
+
+The simplest and viable solution is to allocate the address space based on maximum requirements (all sub-blocks included, the maximum length of all vectors). Then the customization can be performed only in the user logic. The user may simply not connect certain WB-buses, and not connect certain control and status registers.
+
+However, for reliable, testable, and maintainable design we need a few more requirements:
+
+ * The generated design should not waste resources
+   * The unconnected sub-block WB-buses won't increase resource consumption.
+   * The unused status registers will be optimized out by the synthesis tools.
+   * The unused control registers will consume resources. They are implemented R/W, so they are a form of storage.
+     Even if they are not connected to the user logic, they will be still implemented.
+ * The attempt to access a non-implemented resource should generate an error.
+   * In case of sub-block buses it is sufficient to set the default value in the slave-to-master part of WB bus
+     with asserted "ERR" signal. 
+     If the user does not connect this sub-bus, any access to it will generate the bus error.
+   * In case of vectors of blocks and registers, AGWB should provide the generics describing their length. 
+     The default value of the generic will be the maximum length of the vector.
+     When instantiating the generated block the user may set this generic to the lower (checked by an assertion) value
+     describing the reduced length.
+
+The above ensures correct generation of the parametrisable VHDL code. Another question is how to generate the address map that 
+contains only the existing resources (not done yet).
