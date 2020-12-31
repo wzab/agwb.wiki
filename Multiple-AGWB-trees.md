@@ -36,3 +36,5 @@ However, for reliable, testable, and maintainable design we need a few more requ
 
 The above ensures correct generation of the parametrisable VHDL code. Another question is how to generate the address map that 
 contains only the existing resources (not done yet).
+
+_The simplest solution is that we define "VARIANTS" and all variant-dependent resources have the number of repetitions defined for each variant separately (e.g.: `reps="10,5`)._
