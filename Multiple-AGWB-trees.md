@@ -38,3 +38,6 @@ The above ensures correct generation of the parametrisable VHDL code. Another qu
 contains only the existing resources (not done yet).
 
 _The simplest solution is that we define "VARIANTS" and all variant-dependent resources have the number of repetitions defined for each variant separately (e.g.: `reps="10,5`)._
+
+The generics used in HDL generation may be implemented as arrays of integers, where the number of the variant is used as an index.
+Such a solution allows the software to find easily the length of the vectors.
