@@ -47,3 +47,15 @@ The generated VHDL code uses the following data describing possible variants, fo
 
 Please note, that the generated VHDL code may be customized without using the variants. For example, one may implement a vector of 5 blocks, where in the first 4 instances vector of registers "REGS" has a size of 5, and in the last one has the size of 4 registers.
 Of course that requires settting the generics accordingly, using the for-generate and if-generate statements. Also the software must know the size of objects (or it may probe it, as an attempt to access an non-existing object returns the WB error.
+
+The code:
+```
+                reps = sblk.get("reps")
+                if reps is None:
+                    reps = 1
+                    force_vec = False
+                else:
+                    reps = ex.exprval(reps)
+                    force_vec = True
+```
+must be replaced with another one, using either "reps" or "used" and should be wrapped in a method of class WbObject.
