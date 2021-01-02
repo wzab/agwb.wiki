@@ -40,5 +40,10 @@ contains only the existing resources (not done yet).
 _The simplest solution is that we define "VARIANTS" and all variant-dependent resources have the number of repetitions defined for each variant separately (e.g.: `reps="10,5"`). Because the `force_vec` attribute was removed, the availability of a single block or register
 in different variants must be specified with another attribute: (e.g.: `used="0,1"` defines that the object is used only in the second variant)._
 
-The generics used in HDL generation may be implemented as arrays of integers, where the number of the variant is used as an index.
-Such a solution allows the software to find easily the length of the vectors.
+The generated VHDL code uses the following data describing possible variants, for object XOBJ:
+* The g_XOBJ_size - the integer generic describing the size of the object in the current instance.
+* The c_XOBJ_size - the integer constant, describing the maximum size of the object, used for allocation of the address space.
+* The t_XOBJ_size - the constant array of integers, describing the size of the object of possible variants.
+
+Please note, that the generated VHDL code may be customized without using the variants. For example, one may implement a vector of 5 blocks, where in the first 4 instances vector of registers "REGS" has a size of 5, and in the last one has the size of 4 registers.
+Of course that requires settting the generics accordingly, using the for-generate and if-generate statements. Also the software must know the size of objects (or it may probe it, as an attempt to access an non-existing object returns the WB error.
