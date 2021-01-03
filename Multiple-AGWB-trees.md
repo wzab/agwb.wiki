@@ -49,11 +49,18 @@ Please note, that the generated VHDL code may be customized without using the va
 Of course that requires setting the generics accordingly, using the for-generate and if-generate statements. Also the software must know the size of objects (or it may probe it, as an attempt to access an non-existing object returns the WB error.
 
 The first working version that supports variants for the new target (address map XML - AMAP XML) is implemented.
+This format is similar to the IPbus XML, but it does not generate separate nodes for all elements of vectors.
+Instead it adds two attributes to the vectors:
+* `nelems` - number of elements
+* `elemoffs` - offset of the next element (it may be bigger than the size of the element, due to the address alignment)
 
 The essential facts:
 - The variants are defined by defining different numbers of repetitions of the object, separated with semicolon. E.g., ` <creg name="ENABLEs" desc="Link enable registers" reps="10;5" default="0x0"/>`
 - If certain register or block should be used only in certain variant, then it should be described with the attribute `used`, that behaves similarly to `reps` but may have only 0 or 1 values. E.g., 
 `<creg name="CTRL" desc="Control register" stb="1" used="1;0">`
 - The attribute `reps` enforces implementation of an object as a part of the vector (hence obsoleting the old `force_vec` attribute). That's why `reps` and `used` are available.
+- If any object uses variants, the number of variants must be the same! Otherwise the error is detected.
+- The AMAP XML target is activated with `--amapxml=/output/path` option.
+   - The generated files have names like: `agwb_BLOCK_amap_v0.xml` (the number after `v` is the number of the variant, starting from 0). If there are no variants, only one `agwb_BLOCK_amap.xml` will be generated for the BLOCK.
 
 The current implementation requires also using the new [agwb_pkg.vhd](https://github.com/wzab/agwb/blob/multi_tree/hdl/agwb_pkg.vhd) package.
