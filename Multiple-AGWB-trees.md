@@ -43,7 +43,7 @@ in different variants must be specified with another attribute: (e.g.: `used="0,
 The generated VHDL code uses the following data describing possible variants, for object XOBJ:
 * The g_XOBJ_size - the integer generic describing the size of the object in the current instance.
 * The c_XOBJ_size - the integer constant, describing the maximum size of the object, used for allocation of the address space.
-* The t_XOBJ_size - the constant array of integers, describing the size of the object of possible variants.
+* The v_XOBJ_size - the constant array of integers, describing the size of the object of possible variants.
 
 Please note, that the generated VHDL code may be customized without using the variants. For example, one may implement a vector of 5 blocks, where in the first 4 instances vector of registers "REGS" has a size of 5, and in the last one has the size of 4 registers.
 Of course that requires setting the generics accordingly, using the for-generate and if-generate statements. Also the software must know the size of objects (or it may probe it, as an attempt to access an non-existing object returns the WB error.
