@@ -46,18 +46,14 @@ The generated VHDL code uses the following data describing possible variants, fo
 * The t_XOBJ_size - the constant array of integers, describing the size of the object of possible variants.
 
 Please note, that the generated VHDL code may be customized without using the variants. For example, one may implement a vector of 5 blocks, where in the first 4 instances vector of registers "REGS" has a size of 5, and in the last one has the size of 4 registers.
-Of course that requires settting the generics accordingly, using the for-generate and if-generate statements. Also the software must know the size of objects (or it may probe it, as an attempt to access an non-existing object returns the WB error.
+Of course that requires setting the generics accordingly, using the for-generate and if-generate statements. Also the software must know the size of objects (or it may probe it, as an attempt to access an non-existing object returns the WB error.
 
-The code:
-```
-                reps = sblk.get("reps")
-                if reps is None:
-                    reps = 1
-                    force_vec = False
-                else:
-                    reps = ex.exprval(reps)
-                    force_vec = True
-```
-must be replaced with another one, using either "reps" or "used" and should be wrapped in a method of class WbObject.
-OK. The above was replaced with the [get_reps](https://github.com/wzab/agwb/blob/6f9d00852d643494a5b2c8277f42fca163d6eacd/src/wb_block.py#L217) function.
-The current implementation requires also using the new [agwb_pkg.vhd](https://github.com/wzab/agwb/blob/507f809e19e3915e297fb9b6e32e2e07f3bacbbd/hdl/agwb_pkg.vhd) package.
+The first working version that supports variants for the new target (address map XML - AMAP XML) is implemented.
+
+The essential facts:
+- The variants are defined by defining different numbers of repetitions of the object, separated with semicolon. E.g., ` <creg name="ENABLEs" desc="Link enable registers" reps="10;5" default="0x0"/>`
+- If certain register or block should be used only in certain variant, then it should be described with the attribute `used`, that behaves similarly to `reps` but may have only 0 or 1 values. E.g., 
+`<creg name="CTRL" desc="Control register" stb="1" used="1;0">`
+- The attribute `reps` enforces implementation of an object as a part of the vector (hence obsoleting the old `force_vec` attribute). That's why `reps` and `used` are available.
+
+The current implementation requires also using the new [agwb_pkg.vhd](https://github.com/wzab/agwb/blob/multi_tree/hdl/agwb_pkg.vhd) package.
