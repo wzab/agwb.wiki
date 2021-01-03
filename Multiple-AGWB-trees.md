@@ -59,3 +59,5 @@ The code:
                     force_vec = True
 ```
 must be replaced with another one, using either "reps" or "used" and should be wrapped in a method of class WbObject.
+OK. The above was replaced with the [get_reps](https://github.com/wzab/agwb/blob/6f9d00852d643494a5b2c8277f42fca163d6eacd/src/wb_block.py#L217) function.
+The current implementation requires also using the new [agwb_pkg.vhd](https://github.com/wzab/agwb/blob/507f809e19e3915e297fb9b6e32e2e07f3bacbbd/hdl/agwb_pkg.vhd) package.
