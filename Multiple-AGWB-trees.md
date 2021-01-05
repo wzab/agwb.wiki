@@ -63,4 +63,8 @@ The essential facts:
 - The AMAP XML target is activated with `--amapxml=/output/path` option.
    - The generated files have names like: `agwb_BLOCK_amap_v0.xml` (the number after `v` is the number of the variant, starting from 0). If there are no variants, only one `agwb_BLOCK_amap.xml` will be generated for the BLOCK.
 
-The current implementation requires also using the new [agwb_pkg.vhd](https://github.com/wzab/agwb/blob/multi_tree/hdl/agwb_pkg.vhd) package.
+The implementation generates an additional `agwb_pkg.vhd` package that is automatically included in the list of generated files for fusesoc.
+
+Please note, that currently only the AMAP XML target supports the variants.
+
+Please note, that the AMAP XML maps assume that blackboxes may also have different variants. If that's not the case, you may simply create symlinks pointing to the same file.
