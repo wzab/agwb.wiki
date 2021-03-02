@@ -65,6 +65,6 @@ The essential facts:
 
 The implementation generates an additional `agwb_pkg.vhd` package that is automatically included in the list of generated files for fusesoc.
 
-Please note, that currently only the AMAP XML target supports the variants.
+Please note, that currently only the AMAP XML and Python targets support the variants.
 
 Please note, that the AMAP XML maps assume that blackboxes may also have different variants. If that's not the case, you may simply create symlinks pointing to the same file.
