@@ -68,3 +68,51 @@ The implementation generates an additional `agwb_pkg.vhd` package that is automa
 Please note, that currently only the AMAP XML and Python targets support the variants.
 
 Please note, that the AMAP XML maps assume that blackboxes may also have different variants. If that's not the case, you may simply create symlinks pointing to the same file.
+
+## Important remark
+
+If you use variants in your code, you should pass the variant number down the hierarchy, and you should set the version id (VER) to the right value when instantiating the generated AGWB nodes.
+
+In the example below the entity `myblock` in the `work` library is the user logic implementing your block.
+It receives the variant number as one of generics - `nvar`. Then it passes it to the associated AGWB node - `agwb.myblock`. 
+It also passes it to the nested block `nestblock`.
+
+```vhdl
+entity myblock is
+  generic (
+     nvar : integer
+     );
+   port (
+     rst_n_i   : in  std_logic;
+     clk_sys_i : in  std_logic;
+     wb_s_in   : in  t_wishbone_slave_in;
+     w_s_out  : out t_wishbone_slave_out;
+     [...]
+     other_port : in std_logic
+     );
+end entity myblock;
+
+architecture synth of myblock is
+   [...]
+begin
+
+  myblock_1 : entity agwb.myblock
+    generic map (
+      g_ver_id => v_myblock_ver_id(nvar)
+    )
+  port map (
+    [...]
+    certain_port => certain_signal
+    );
+
+  nestblock_1 : entity work.nestblock
+    generic map (
+      nvar => nvar
+      )
+    port map (
+      [...]
+      a_port => a_signal
+    );
+  [...]
+end architecture synth;
+```
