@@ -37,8 +37,8 @@ However, for reliable, testable, and maintainable design we need a few more requ
 The above ensures correct generation of the parametrisable VHDL code. Another question is how to generate the address map that 
 contains only the existing resources (not done yet).
 
-_The simplest solution is that we define "VARIANTS" and all variant-dependent resources have the number of repetitions defined for each variant separately (e.g.: `reps="10,5"`). Because the `force_vec` attribute was removed, the availability of a single block or register
-in different variants must be specified with another attribute: (e.g.: `used="0,1"` defines that the object is used only in the second variant)._
+_The simplest solution is that we define "VARIANTS" and all variant-dependent resources have the number of repetitions defined for each variant separately (e.g.: `reps="10;5"`). Because the `force_vec` attribute was removed, the availability of a single block or register
+in different variants must be specified with another attribute: (e.g.: `used="0;1"` defines that the object is used only in the second variant)._
 
 The generated VHDL code uses the following data describing possible variants, for object XOBJ:
 * The g_XOBJ_size - the integer generic describing the size of the object in the current instance.
