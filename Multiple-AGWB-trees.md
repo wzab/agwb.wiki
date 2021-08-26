@@ -71,7 +71,7 @@ Please note, that the AMAP XML maps assume that blackboxes may also have differe
 
 ## Important remark
 
-If you use variants in your code, you should pass the variant number down the hierarchy, and you should set the version id (VER) to the right value when instantiating the generated AGWB nodes.
+If you use variants in your code, you should pass the variant number down the hierarchy, and you should set the version id (VER) to the right value when instantiating the generated AGWB nodes. Otherwise, if your software check the version of the AGWB firmware blocks, you may get strange errors (in fact, if one of the nested blocks is variant-dependent, it MUST receive the right version number, ot you'll get incorrect implementation).
 
 In the example below the entity `myblock` in the `work` library is the user logic implementing your block.
 It receives the variant number as one of generics - `nvar`. Then it passes it to the associated AGWB node - `agwb.myblock`. 
@@ -101,17 +101,21 @@ begin
       g_ver_id => v_myblock_ver_id(nvar)
     )
   port map (
+    slave_i => wb_s_in,
+    slave_o => wb_s_out,
     [...]
-    certain_port => certain_signal
+    rst_n_i      => rst_n_i,
+    clk_sys_i    => clk_sys_i
     );
 
   nestblock_1 : entity work.nestblock
     generic map (
       nvar => nvar
       )
-    port map (
+    port map (      
       [...]
-      a_port => a_signal
+      rst_n_i      => rst_n_i,
+      clk_sys_i    => clk_sys_i
     );
   [...]
 end architecture synth;
